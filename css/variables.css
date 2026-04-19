@@ -1,0 +1,63 @@
+/* ============================================================
+   variables.css — Design tokens & CSS custom properties
+   ============================================================ */
+
+:root {
+  /* ── Colors ── */
+  --bg:          #0a0a0f;
+  --surface:     #12121a;
+  --surface2:    #1a1a26;
+  --border:      #2a2a40;
+
+  --accent-green:  #00f5a0;
+  --accent-blue:   #00d9f5;
+  --accent-pink:   #f500a0;
+  --accent-yellow: #f5a000;
+
+  --text:        #e8e8f0;
+  --text-muted:  #7070a0;
+
+  /* ── Language accent colors ── */
+  --color-python: #3dd6c8;
+  --color-cpp:    #6488ea;
+  --color-java:   #f5a623;
+  --color-js:     #f5e642;
+  --color-c:      #a855f7;
+  --color-sql:    #f56042;
+
+  /* ── Typography ── */
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* ── Spacing ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 60px;
+  --space-3xl: 80px;
+
+  /* ── Borders ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* ── Transitions ── */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.4s ease;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-glow-green:  0 8px 30px rgba(0, 245, 160, 0.3);
+  --shadow-glow-yellow: 0 8px 24px rgba(245, 160, 0, 0.15);
+}
+
+/* ── Utility color classes ── */
+.accent-green  { color: var(--accent-green); }
+.accent-blue   { color: var(--accent-blue); }
+.accent-pink   { color: var(--accent-pink); }
+.accent-yellow { color: var(--accent-yellow); }

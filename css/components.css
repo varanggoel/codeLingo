@@ -1,0 +1,207 @@
+/* ============================================================
+   components.css — Buttons, language cards, quiz-select cards, toast
+   ============================================================ */
+
+/* ── Buttons ── */
+.btn-primary {
+  padding: 14px 32px;
+  border-radius: var(--radius-md);
+  background: var(--accent-green);
+  color: #0a0a0f;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.btn-primary:hover::after { opacity: 0.1; }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-green);
+}
+
+.btn-secondary {
+  padding: 14px 32px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* ── Language Cards (home) ── */
+.lang-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.lang-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--card-color, var(--accent-green)) 0%, transparent 60%);
+  opacity: 0.06;
+  transition: opacity var(--transition-normal);
+}
+
+.lang-card:hover {
+  border-color: var(--card-color, var(--accent-green));
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.lang-card:hover::before { opacity: 0.12; }
+
+.lang-icon {
+  font-size: 36px;
+  margin-bottom: var(--space-sm);
+}
+
+.lang-name {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.lang-level {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lang-progress-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-top: var(--space-md);
+  overflow: hidden;
+}
+
+.lang-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.lang-xp {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-family: var(--font-mono);
+}
+
+.lang-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lang-badge.new { border-color: var(--accent-pink);   color: var(--accent-pink); }
+.lang-badge.hot { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+
+/* ── Quiz Select Cards ── */
+.quiz-select-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-select-card:hover {
+  border-color: var(--card-color);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.quiz-select-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-color);
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.quiz-select-card:hover::after { transform: scaleX(1); }
+
+.qsc-icon  { font-size: 32px; margin-bottom: var(--space-sm); }
+.qsc-name  { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.qsc-info  { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: var(--space-md); }
+
+.qsc-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-tag {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ── Toast notification ── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all var(--transition-normal);
+  pointer-events: none;
+}
+
+.toast.show    { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: var(--accent-green);  color: var(--accent-green); }
+.toast.error   { border-color: var(--accent-pink);   color: var(--accent-pink); }

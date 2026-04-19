@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLingo — Learn Programming Languages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+  <link rel="stylesheet" href="css/progress.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAVIGATION ═══════════════════════ -->
+  <nav id="navbar">
+    <div class="logo">Code<span class="logo-bracket">&lt;</span>Lingo<span class="logo-bracket">/&gt;</span></div>
+    <ul class="nav-links">
+      <li><button onclick="showPage('home')" id="nav-home" class="nav-btn active">Home</button></li>
+      <li><button onclick="showPage('quiz-select')" id="nav-quiz" class="nav-btn">Quizzes</button></li>
+      <li><button onclick="showPage('progress')" id="nav-progress" class="nav-btn">Progress</button></li>
+    </ul>
+    <div class="nav-right">
+      <div class="xp-badge" id="xp-display">⚡ 0 XP</div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HOME PAGE ═══════════════════════ -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-label">// programming education platform</div>
+      <h1 class="hero-title">
+        Master Programming<br />
+        <span class="hero-gradient">One Quiz at a Time</span>
+      </h1>
+      <p class="hero-desc">
+        Interactive quizzes for Python, C++, Java, JavaScript and more.
+        Track your progress, earn XP, and become fluent in any programming language.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('quiz-select')">Start Learning →</button>
+        <button class="btn-secondary" onclick="showPage('progress')">View Progress</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-num" id="total-quizzes-stat">0</div><div class="stat-label">Quizzes Completed</div></div>
+      <div class="stat"><div class="stat-num" id="total-xp-stat">0</div><div class="stat-label">Total XP Earned</div></div>
+      <div class="stat"><div class="stat-num" id="streak-stat">0</div><div class="stat-label">Day Streak 🔥</div></div>
+      <div class="stat"><div class="stat-num" id="accuracy-stat">—</div><div class="stat-label">Avg. Accuracy</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Choose Your Language</div>
+        <div class="section-sub">// 6 languages available</div>
+      </div>
+      <div class="lang-grid" id="lang-cards-home"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ QUIZ SELECT PAGE ═══════════════════════ -->
+  <div class="page" id="page-quiz-select">
+    <div class="quiz-select-container">
+      <div class="page-title">Pick a Quiz</div>
+      <div class="page-sub">Select a programming language to test your knowledge</div>
+      <div class="quiz-select-grid" id="quiz-select-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ QUIZ PAGE ═══════════════════════ -->
+  <div class="page" id="page-quiz">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span class="quiz-lang-badge" id="quiz-lang-badge">Python</span>
+          <span class="quiz-difficulty" id="quiz-difficulty">Intermediate</span>
+        </div>
+        <div class="quiz-progress-row">
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="quiz-counter" id="quiz-counter">1 / 5</span>
+        </div>
+      </div>
+
+      <div id="quiz-active">
+        <div class="question-card" id="question-card">
+          <div class="question-type" id="q-type">Multiple Choice</div>
+          <div class="question-text" id="q-text"></div>
+          <pre class="code-snippet" id="q-code" style="display:none"></pre>
+          <div class="options-grid" id="options-grid"></div>
+          <div class="feedback-box" id="feedback-box"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn-secondary" id="btn-next" onclick="nextQuestion()" style="display:none">Next Question →</button>
+        </div>
+      </div>
+
+      <div class="result-screen" id="result-screen">
+        <div class="result-score-ring" id="result-ring" style="--pct:0">
+          <div class="result-score-num" id="result-pct">0%</div>
+        </div>
+        <div class="result-title" id="result-title">Quiz Complete!</div>
+        <div class="result-sub" id="result-sub">You answered 0 out of 5 correctly</div>
+        <div class="result-xp" id="result-xp">⚡ +0 XP Earned</div>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="retryQuiz()">Retry Quiz</button>
+          <button class="btn-secondary" onclick="showPage('quiz-select')">← All Quizzes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ PROGRESS PAGE ═══════════════════════ -->
+  <div class="page" id="page-progress">
+    <div class="progress-container">
+      <div class="page-title">Your Progress</div>
+      <div class="page-sub">Track your learning journey across all languages</div>
+
+      <div class="progress-overview">
+        <div class="overview-card">
+          <div class="ov-num accent-green" id="ov-xp">0</div>
+          <div class="ov-label">Total XP</div>
+          <div class="ov-delta" id="ov-xp-delta">Keep going!</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-num accent-blue" id="ov-quizzes">0</div>
+          <div class="ov-label">Quizzes Done</div>
+          <div class="ov-delta" id="ov-acc">Accuracy: —</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-num accent-yellow" id="ov-streak">0🔥</div>
+          <div class="ov-label">Day Streak</div>
+          <div class="ov-delta">Keep it up!</div>
+        </div>
+      </div>
+
+      <div class="lang-progress-section">
+        <h3 class="section-heading">Language Mastery</h3>
+        <div id="lang-progress-list"></div>
+      </div>
+
+      <div class="streak-section">
+        <h3 class="section-heading">Activity — Last 6 Months</h3>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+
+      <div class="achievements-section">
+        <h3 class="section-heading">Achievements</h3>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

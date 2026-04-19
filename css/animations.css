@@ -1,0 +1,60 @@
+/* ============================================================
+   animations.css — Keyframes and animation utilities
+   ============================================================ */
+
+/* ── Keyframes ── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(0, 245, 160, 0); }
+  50%       { box-shadow: 0 0 20px rgba(0, 245, 160, 0.2); }
+}
+
+/* ── Utility animation classes ── */
+.animate-fade      { animation: fadeIn    var(--transition-normal) both; }
+.animate-slide     { animation: fadeSlide var(--transition-normal) both; }
+.animate-scale     { animation: scaleIn   var(--transition-normal) both; }
+.animate-slide-right { animation: slideInRight var(--transition-normal) both; }
+
+/* ── Stagger helpers ── */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.10s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.20s; }
+.delay-5 { animation-delay: 0.25s; }
+
+/* ── Page transition ── */
+.page.active {
+  animation: fadeSlide 0.3s ease both;
+}
+
+/* ── Hover lift (reusable) ── */
+.hover-lift {
+  transition: transform var(--transition-fast);
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
